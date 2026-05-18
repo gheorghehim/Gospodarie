@@ -145,6 +145,7 @@
             this.btnRegister.TabIndex = 11;
             this.btnRegister.Text = "Înregistrare";
             this.btnRegister.UseVisualStyleBackColor = true;
+            this.btnRegister.Click += new System.EventHandler(this.btnRegister_Click);
             // 
             // Înapoi
             // 

@@ -1,14 +1,10 @@
 ﻿using System;
 using System.Windows.Forms;
-using Gospodarie;
 
 namespace Gospodarie
 {
     public partial class LoginForm : Form
     {
-        private string adminUser = "admin";
-        private string adminPass = "1234";
-
         public LoginForm()
         {
             InitializeComponent();
@@ -26,9 +22,13 @@ namespace Gospodarie
                 return;
             }
 
-            if (username == adminUser && password == adminPass)
+            int userId;
+            string numeComplet, rol;
+
+            if (UtilizatorService.Autentificare(username, password,
+                out userId, out numeComplet, out rol))
             {
-                MainForm mainForm = new MainForm();
+                MainForm mainForm = new MainForm(userId, numeComplet, rol);
                 mainForm.Show();
                 this.Hide();
             }
@@ -53,9 +53,8 @@ namespace Gospodarie
             registerForm.ShowDialog();
         }
 
-        private void txtPassword_TextChanged(object sender, EventArgs e)
-        {
+        private void txtPassword_TextChanged(object sender, EventArgs e) { }
 
-        }
+        private void LoginForm_Load(object sender, EventArgs e) { }
     }
 }
