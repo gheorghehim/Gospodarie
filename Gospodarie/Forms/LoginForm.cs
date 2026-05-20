@@ -23,12 +23,12 @@ namespace Gospodarie
             }
 
             int userId;
-            string numeComplet, rol;
+            string numeComplet, rol, numeFerma;
 
             if (UtilizatorService.Autentificare(username, password,
-                out userId, out numeComplet, out rol))
+                out userId, out numeComplet, out rol, out numeFerma))
             {
-                MainForm mainForm = new MainForm(userId, numeComplet, rol);
+                MainForm mainForm = new MainForm(userId, numeComplet, rol, numeFerma);
                 mainForm.Show();
                 this.Hide();
             }

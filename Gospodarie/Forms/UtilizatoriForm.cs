@@ -20,30 +20,41 @@ namespace Gospodarie
 
         private void SetupForm()
         {
-            // ── Panel sus ──────────────────────────────────────────────
+            // ── Panel sus cu TableLayoutPanel ─────────────────────────
             Panel pnlTop = new Panel();
             pnlTop.Dock = DockStyle.Top;
             pnlTop.Height = 50;
             pnlTop.BackColor = System.Drawing.Color.FromArgb(34, 139, 34);
 
+            TableLayoutPanel tlpTop = new TableLayoutPanel();
+            tlpTop.Dock = DockStyle.Fill;
+            tlpTop.ColumnCount = 2;
+            tlpTop.RowCount = 1;
+            tlpTop.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100)); // titlu
+            tlpTop.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 180)); // buton
+            tlpTop.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+            tlpTop.BackColor = System.Drawing.Color.FromArgb(34, 139, 34);
+            tlpTop.Padding = new Padding(5, 8, 5, 8);
+
             Label lblTitlu = new Label();
             lblTitlu.Text = "Utilizatori";
             lblTitlu.ForeColor = System.Drawing.Color.White;
             lblTitlu.Font = new System.Drawing.Font("Segoe UI", 14, System.Drawing.FontStyle.Bold);
-            lblTitlu.AutoSize = true;
-            lblTitlu.Location = new System.Drawing.Point(300, 10);
+            lblTitlu.Dock = DockStyle.Fill;
+            lblTitlu.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 
             Button btnAdauga = new Button();
             btnAdauga.Text = "+ Adauga Utilizator";
-            btnAdauga.Location = new System.Drawing.Point(550, 12);
-            btnAdauga.Size = new System.Drawing.Size(160, 28);
+            btnAdauga.Dock = DockStyle.Fill;
             btnAdauga.BackColor = System.Drawing.Color.White;
             btnAdauga.ForeColor = System.Drawing.Color.FromArgb(34, 139, 34);
             btnAdauga.FlatStyle = FlatStyle.Flat;
+            btnAdauga.Font = new System.Drawing.Font("Segoe UI", 9, System.Drawing.FontStyle.Bold);
             btnAdauga.Click += BtnAdauga_Click;
 
-            pnlTop.Controls.Add(lblTitlu);
-            pnlTop.Controls.Add(btnAdauga);
+            tlpTop.Controls.Add(lblTitlu, 0, 0);
+            tlpTop.Controls.Add(btnAdauga, 1, 0);
+            pnlTop.Controls.Add(tlpTop);
 
             // ── Panel jos ──────────────────────────────────────────────
             Panel pnlBottom = new Panel();
@@ -54,23 +65,29 @@ namespace Gospodarie
             Button btnSterge = new Button();
             btnSterge.Text = "Sterge";
             btnSterge.Size = new System.Drawing.Size(120, 30);
-            btnSterge.Location = new System.Drawing.Point(200, 8);
             btnSterge.BackColor = System.Drawing.Color.FromArgb(220, 53, 69);
             btnSterge.ForeColor = System.Drawing.Color.White;
             btnSterge.FlatStyle = FlatStyle.Flat;
+            btnSterge.Font = new System.Drawing.Font("Segoe UI", 9);
             btnSterge.Click += BtnSterge_Click;
 
             Button btnEditeaza = new Button();
             btnEditeaza.Text = "Editeaza";
             btnEditeaza.Size = new System.Drawing.Size(120, 30);
-            btnEditeaza.Location = new System.Drawing.Point(340, 8);
             btnEditeaza.BackColor = System.Drawing.Color.FromArgb(0, 120, 215);
             btnEditeaza.ForeColor = System.Drawing.Color.White;
             btnEditeaza.FlatStyle = FlatStyle.Flat;
+            btnEditeaza.Font = new System.Drawing.Font("Segoe UI", 9);
             btnEditeaza.Click += BtnEditeaza_Click;
 
             pnlBottom.Controls.Add(btnSterge);
             pnlBottom.Controls.Add(btnEditeaza);
+            pnlBottom.Resize += (s, e) =>
+            {
+                int centerX = pnlBottom.Width / 2;
+                btnSterge.Location = new System.Drawing.Point(centerX - 130, 8);
+                btnEditeaza.Location = new System.Drawing.Point(centerX + 10, 8);
+            };
 
             // ── DataGridView ───────────────────────────────────────────
             dgvUtilizatori = new DataGridView();

@@ -9,24 +9,25 @@ namespace Gospodarie
     {
         private int userId;
         private string rol;
+        private string numeFerma;
 
-        // Constructor fara rol (Administrator implicit)
         public AnimaleForm(int userId)
         {
             InitializeComponent();
             this.userId = userId;
             this.rol = "Administrator";
+            this.numeFerma = "";
             SetupGrid();
             AplicaRestrictii();
             IncarcaAnimale();
         }
 
-        // Constructor cu rol
-        public AnimaleForm(int userId, string rol)
+        public AnimaleForm(int userId, string numeFerma)
         {
             InitializeComponent();
             this.userId = userId;
-            this.rol = rol;
+            this.rol = "Administrator";
+            this.numeFerma = numeFerma;
             SetupGrid();
             AplicaRestrictii();
             IncarcaAnimale();
@@ -34,7 +35,6 @@ namespace Gospodarie
 
         private void AplicaRestrictii()
         {
-            // Veterinarul nu poate adăuga sau șterge animale
             if (rol == "Veterinar")
             {
                 if (btnAdauga != null) btnAdauga.Visible = false;
@@ -68,16 +68,37 @@ namespace Gospodarie
                 {
                     conn.Open();
 
-                    string query = "SELECT id, nume, specie, sex, " +
-                                   "DATE_FORMAT(data_nastere, '%d.%m.%Y') as data_nastere, " +
-                                   "greutate, stare_sanatate FROM animale " +
-                                   "WHERE id_utilizator = @id";
+                    string query;
+                    MySqlCommand cmd;
 
-                    if (!string.IsNullOrEmpty(cautare))
-                        query += " AND nume LIKE @cautare";
+                    if (!string.IsNullOrEmpty(numeFerma))
+                    {
+                        // Afiseaza toate animalele din aceeasi ferma
+                        query = "SELECT a.id, a.nume, a.specie, a.sex, " +
+                                "DATE_FORMAT(a.data_nastere, '%d.%m.%Y') as data_nastere, " +
+                                "a.greutate, a.stare_sanatate FROM animale a " +
+                                "JOIN utilizatori u ON a.id_utilizator = u.id " +
+                                "WHERE u.nume_ferma = @numeFerma";
 
-                    MySqlCommand cmd = new MySqlCommand(query, conn);
-                    cmd.Parameters.AddWithValue("@id", userId);
+                        if (!string.IsNullOrEmpty(cautare))
+                            query += " AND a.nume LIKE @cautare";
+
+                        cmd = new MySqlCommand(query, conn);
+                        cmd.Parameters.AddWithValue("@numeFerma", numeFerma);
+                    }
+                    else
+                    {
+                        query = "SELECT id, nume, specie, sex, " +
+                                "DATE_FORMAT(data_nastere, '%d.%m.%Y') as data_nastere, " +
+                                "greutate, stare_sanatate FROM animale " +
+                                "WHERE id_utilizator = @id";
+
+                        if (!string.IsNullOrEmpty(cautare))
+                            query += " AND nume LIKE @cautare";
+
+                        cmd = new MySqlCommand(query, conn);
+                        cmd.Parameters.AddWithValue("@id", userId);
+                    }
 
                     if (!string.IsNullOrEmpty(cautare))
                         cmd.Parameters.AddWithValue("@cautare", "%" + cautare + "%");

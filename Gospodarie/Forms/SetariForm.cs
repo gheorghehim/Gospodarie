@@ -33,20 +33,19 @@ namespace Gospodarie
             lblTitlu.Text = "Setari";
             lblTitlu.ForeColor = System.Drawing.Color.White;
             lblTitlu.Font = new System.Drawing.Font("Segoe UI", 14, System.Drawing.FontStyle.Bold);
-            lblTitlu.AutoSize = true;
-            lblTitlu.Location = new System.Drawing.Point(300, 10);
+            lblTitlu.Dock = DockStyle.Fill;
+            lblTitlu.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             pnlTop.Controls.Add(lblTitlu);
 
             // ── Panel continut ─────────────────────────────────────────
             Panel pnlContent = new Panel();
             pnlContent.Dock = DockStyle.Fill;
-            pnlContent.Padding = new Padding(40);
             pnlContent.BackColor = System.Drawing.Color.WhiteSmoke;
+            pnlContent.AutoScroll = true;
 
             // ── Card Ferma ─────────────────────────────────────────────
             Panel cardFerma = new Panel();
-            cardFerma.Size = new System.Drawing.Size(400, 120);
-            cardFerma.Location = new System.Drawing.Point(40, 30);
+            cardFerma.Size = new System.Drawing.Size(450, 120);
             cardFerma.BackColor = System.Drawing.Color.White;
             cardFerma.BorderStyle = BorderStyle.FixedSingle;
 
@@ -59,17 +58,17 @@ namespace Gospodarie
 
             Label lblNumeFerma = new Label();
             lblNumeFerma.Text = "Nume ferma:";
-            lblNumeFerma.Location = new System.Drawing.Point(10, 45);
+            lblNumeFerma.Location = new System.Drawing.Point(10, 50);
             lblNumeFerma.Size = new System.Drawing.Size(100, 25);
             lblNumeFerma.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 
             txtNumeFerma = new TextBox();
-            txtNumeFerma.Location = new System.Drawing.Point(120, 45);
-            txtNumeFerma.Size = new System.Drawing.Size(250, 25);
+            txtNumeFerma.Location = new System.Drawing.Point(120, 50);
+            txtNumeFerma.Size = new System.Drawing.Size(280, 25);
 
             Button btnSalvezaFerma = new Button();
             btnSalvezaFerma.Text = "Salveaza";
-            btnSalvezaFerma.Location = new System.Drawing.Point(120, 80);
+            btnSalvezaFerma.Location = new System.Drawing.Point(120, 83);
             btnSalvezaFerma.Size = new System.Drawing.Size(100, 28);
             btnSalvezaFerma.BackColor = System.Drawing.Color.FromArgb(34, 139, 34);
             btnSalvezaFerma.ForeColor = System.Drawing.Color.White;
@@ -83,8 +82,7 @@ namespace Gospodarie
 
             // ── Card Parola ────────────────────────────────────────────
             Panel cardParola = new Panel();
-            cardParola.Size = new System.Drawing.Size(400, 200);
-            cardParola.Location = new System.Drawing.Point(40, 170);
+            cardParola.Size = new System.Drawing.Size(450, 210);
             cardParola.BackColor = System.Drawing.Color.White;
             cardParola.BorderStyle = BorderStyle.FixedSingle;
 
@@ -95,105 +93,17 @@ namespace Gospodarie
             lblCardParola.Location = new System.Drawing.Point(10, 10);
             lblCardParola.AutoSize = true;
 
-            // ── Card Tema ──────────────────────────────────────────────
-            Panel cardTema = new Panel();
-            cardTema.Size = new System.Drawing.Size(400, 100);
-            cardTema.Location = new System.Drawing.Point(40, 390);
-            cardTema.BackColor = System.Drawing.Color.White;
-            cardTema.BorderStyle = BorderStyle.FixedSingle;
+            Label lblVeche = new Label { Text = "Parola actuala:", Location = new System.Drawing.Point(10, 50), Size = new System.Drawing.Size(110, 25), TextAlign = System.Drawing.ContentAlignment.MiddleLeft };
+            Label lblNoua = new Label { Text = "Parola noua:", Location = new System.Drawing.Point(10, 85), Size = new System.Drawing.Size(110, 25), TextAlign = System.Drawing.ContentAlignment.MiddleLeft };
+            Label lblConfirma = new Label { Text = "Confirma parola:", Location = new System.Drawing.Point(10, 120), Size = new System.Drawing.Size(110, 25), TextAlign = System.Drawing.ContentAlignment.MiddleLeft };
 
-            Label lblCardTema = new Label();
-            lblCardTema.Text = "Tema aplicatie";
-            lblCardTema.Font = new System.Drawing.Font("Segoe UI", 10, System.Drawing.FontStyle.Bold);
-            lblCardTema.ForeColor = System.Drawing.Color.FromArgb(34, 139, 34);
-            lblCardTema.Location = new System.Drawing.Point(10, 10);
-            lblCardTema.AutoSize = true;
-
-            Label lblTema = new Label();
-            lblTema.Text = "Selecteaza tema:";
-            lblTema.Location = new System.Drawing.Point(10, 45);
-            lblTema.Size = new System.Drawing.Size(120, 25);
-            lblTema.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-
-            ComboBox cmbTema = new ComboBox();
-            cmbTema.Location = new System.Drawing.Point(140, 45);
-            cmbTema.Size = new System.Drawing.Size(150, 25);
-            cmbTema.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbTema.Items.AddRange(new object[] { "light", "dark" });
-            cmbTema.SelectedIndex = 0;
-
-            // Incarca tema salvata
-            try
-            {
-                using (MySqlConnection connTema = DatabaseConnection.GetConnection())
-                {
-                    connTema.Open();
-                    MySqlCommand cmdTema = new MySqlCommand(
-                        "SELECT tema FROM utilizatori u " +
-                        "LEFT JOIN setari s ON s.id_utilizator = u.id " +
-                        "WHERE u.id = @id", connTema);
-                    cmdTema.Parameters.AddWithValue("@id", userId);
-                    object temaVal = cmdTema.ExecuteScalar();
-                    if (temaVal != null && temaVal.ToString() == "dark")
-                        cmbTema.SelectedIndex = 1;
-                }
-            }
-            catch { }
-
-            Button btnSalveazaTema = new Button();
-            btnSalveazaTema.Text = "Salveaza";
-            btnSalveazaTema.Location = new System.Drawing.Point(300, 43);
-            btnSalveazaTema.Size = new System.Drawing.Size(80, 28);
-            btnSalveazaTema.BackColor = System.Drawing.Color.FromArgb(34, 139, 34);
-            btnSalveazaTema.ForeColor = System.Drawing.Color.White;
-            btnSalveazaTema.FlatStyle = FlatStyle.Flat;
-            btnSalveazaTema.Click += (s, ev) =>
-            {
-                try
-                {
-                    string temaAleasa = cmbTema.SelectedItem.ToString();
-                    using (MySqlConnection conn = DatabaseConnection.GetConnection())
-                    {
-                        conn.Open();
-                        MySqlCommand cmd = new MySqlCommand(
-                            "INSERT INTO setari (id_utilizator, tema) VALUES (@id, @tema) " +
-                            "ON DUPLICATE KEY UPDATE tema = @tema", conn);
-                        cmd.Parameters.AddWithValue("@id", userId);
-                        cmd.Parameters.AddWithValue("@tema", temaAleasa);
-                        cmd.ExecuteNonQuery();
-                    }
-                    MessageBox.Show("Tema salvata cu succes!", "Succes",
-                        MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Eroare: " + ex.Message, "Eroare",
-                        MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
-            };
-
-            cardTema.Controls.Add(lblCardTema);
-            cardTema.Controls.Add(lblTema);
-            cardTema.Controls.Add(cmbTema);
-            cardTema.Controls.Add(btnSalveazaTema);
-
-            pnlContent.Controls.Add(cardTema);
-
-            // Parola veche
-            Label lblVeche = new Label { Text = "Parola actuala:", Location = new System.Drawing.Point(10, 45), Size = new System.Drawing.Size(110, 25), TextAlign = System.Drawing.ContentAlignment.MiddleLeft };
-            txtParolaVeche = new TextBox { Location = new System.Drawing.Point(130, 45), Size = new System.Drawing.Size(240, 25), PasswordChar = '*' };
-
-            // Parola noua
-            Label lblNoua = new Label { Text = "Parola noua:", Location = new System.Drawing.Point(10, 80), Size = new System.Drawing.Size(110, 25), TextAlign = System.Drawing.ContentAlignment.MiddleLeft };
-            txtParolaNoua = new TextBox { Location = new System.Drawing.Point(130, 80), Size = new System.Drawing.Size(240, 25), PasswordChar = '*' };
-
-            // Confirma
-            Label lblConfirma = new Label { Text = "Confirma parola:", Location = new System.Drawing.Point(10, 115), Size = new System.Drawing.Size(110, 25), TextAlign = System.Drawing.ContentAlignment.MiddleLeft };
-            txtConfirmaParola = new TextBox { Location = new System.Drawing.Point(130, 115), Size = new System.Drawing.Size(240, 25), PasswordChar = '*' };
+            txtParolaVeche = new TextBox { Location = new System.Drawing.Point(130, 50), Size = new System.Drawing.Size(280, 25), PasswordChar = '*' };
+            txtParolaNoua = new TextBox { Location = new System.Drawing.Point(130, 85), Size = new System.Drawing.Size(280, 25), PasswordChar = '*' };
+            txtConfirmaParola = new TextBox { Location = new System.Drawing.Point(130, 120), Size = new System.Drawing.Size(280, 25), PasswordChar = '*' };
 
             Button btnSchimbaParola = new Button();
             btnSchimbaParola.Text = "Schimba parola";
-            btnSchimbaParola.Location = new System.Drawing.Point(130, 155);
+            btnSchimbaParola.Location = new System.Drawing.Point(130, 160);
             btnSchimbaParola.Size = new System.Drawing.Size(130, 30);
             btnSchimbaParola.BackColor = System.Drawing.Color.FromArgb(0, 120, 215);
             btnSchimbaParola.ForeColor = System.Drawing.Color.White;
@@ -209,11 +119,112 @@ namespace Gospodarie
             cardParola.Controls.Add(txtConfirmaParola);
             cardParola.Controls.Add(btnSchimbaParola);
 
+            // ── Card Tema ──────────────────────────────────────────────
+            Panel cardTema = new Panel();
+            cardTema.Size = new System.Drawing.Size(450, 90);
+            cardTema.BackColor = System.Drawing.Color.White;
+            cardTema.BorderStyle = BorderStyle.FixedSingle;
+
+            Label lblCardTema = new Label();
+            lblCardTema.Text = "Tema aplicatie";
+            lblCardTema.Font = new System.Drawing.Font("Segoe UI", 10, System.Drawing.FontStyle.Bold);
+            lblCardTema.ForeColor = System.Drawing.Color.FromArgb(34, 139, 34);
+            lblCardTema.Location = new System.Drawing.Point(10, 10);
+            lblCardTema.AutoSize = true;
+
+            Label lblTema = new Label();
+            lblTema.Text = "Selecteaza tema:";
+            lblTema.Location = new System.Drawing.Point(10, 50);
+            lblTema.Size = new System.Drawing.Size(120, 25);
+            lblTema.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+
+            ComboBox cmbTema = new ComboBox();
+            cmbTema.Location = new System.Drawing.Point(140, 50);
+            cmbTema.Size = new System.Drawing.Size(150, 25);
+            cmbTema.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbTema.Items.AddRange(new object[] { "light", "dark" });
+            cmbTema.SelectedIndex = 0;
+
+            try
+            {
+                using (MySqlConnection connTema = DatabaseConnection.GetConnection())
+                {
+                    connTema.Open();
+                    MySqlCommand cmdTema = new MySqlCommand(
+                        "SELECT tema FROM setari WHERE id_utilizator = @id", connTema);
+                    cmdTema.Parameters.AddWithValue("@id", userId);
+                    object temaVal = cmdTema.ExecuteScalar();
+                    if (temaVal != null && temaVal.ToString() == "dark")
+                        cmbTema.SelectedIndex = 1;
+                }
+            }
+            catch { }
+
+            Button btnSalveazaTema = new Button();
+            btnSalveazaTema.Text = "Salveaza";
+            btnSalveazaTema.Location = new System.Drawing.Point(300, 48);
+            btnSalveazaTema.Size = new System.Drawing.Size(80, 28);
+            btnSalveazaTema.BackColor = System.Drawing.Color.FromArgb(34, 139, 34);
+            btnSalveazaTema.ForeColor = System.Drawing.Color.White;
+            btnSalveazaTema.FlatStyle = FlatStyle.Flat;
+            btnSalveazaTema.Click += (s, ev) =>
+            {
+                try
+                {
+                    using (MySqlConnection conn = DatabaseConnection.GetConnection())
+                    {
+                        conn.Open();
+                        MySqlCommand cmd = new MySqlCommand(
+                            "INSERT INTO setari (id_utilizator, tema) VALUES (@id, @tema) " +
+                            "ON DUPLICATE KEY UPDATE tema = @tema", conn);
+                        cmd.Parameters.AddWithValue("@id", userId);
+                        cmd.Parameters.AddWithValue("@tema", cmbTema.SelectedItem.ToString());
+                        cmd.ExecuteNonQuery();
+                    }
+                    MessageBox.Show("Tema salvata cu succes!", "Succes", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Eroare: " + ex.Message, "Eroare", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            };
+
+            cardTema.Controls.Add(lblCardTema);
+            cardTema.Controls.Add(lblTema);
+            cardTema.Controls.Add(cmbTema);
+            cardTema.Controls.Add(btnSalveazaTema);
+
+            // ── Adauga carduri in content ──────────────────────────────
             pnlContent.Controls.Add(cardFerma);
             pnlContent.Controls.Add(cardParola);
 
+
+            // ── Centrare carduri la resize ─────────────────────────────
+            pnlContent.Resize += (s, e) =>
+            {
+                int centerX = pnlContent.Width / 2;
+                int cardW = 450;
+                int x = centerX - cardW / 2;
+                if (x < 10) x = 10;
+
+                cardFerma.Location = new System.Drawing.Point(x, 20);
+                cardParola.Location = new System.Drawing.Point(x, 155);
+            };
+
             this.Controls.Add(pnlContent);
             this.Controls.Add(pnlTop);
+
+            // ── Centrare imediata ──────────────────────────────────────
+            this.Shown += (s, e) =>
+            {
+                int centerX = pnlContent.Width / 2;
+                int cardW = 450;
+                int x = centerX - cardW / 2;
+                if (x < 10) x = 10;
+
+                cardFerma.Location = new System.Drawing.Point(x, 20);
+                cardParola.Location = new System.Drawing.Point(x, 155);
+            };
         }
 
         private void IncarcaSetari()

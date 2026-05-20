@@ -26,94 +26,131 @@
             this.panel2.SuspendLayout();
             this.SuspendLayout();
 
-            // panel1
+            // ── panel1 (sus) ───────────────────────────────────────────
             this.panel1.BackColor = System.Drawing.Color.ForestGreen;
-            this.panel1.Controls.Add(this.btnAdauga);
-            this.panel1.Controls.Add(this.txtCautare);
-            this.panel1.Controls.Add(this.label1);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel1.Location = new System.Drawing.Point(0, 0);
+            this.panel1.Height = 50;
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(800, 50);
             this.panel1.TabIndex = 0;
 
-            // label1
-            this.label1.AutoSize = true;
-            this.label1.BackColor = System.Drawing.Color.ForestGreen;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label1.ForeColor = System.Drawing.Color.White;
-            this.label1.Location = new System.Drawing.Point(359, 4);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(114, 24);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "🐄 Animale";
+            // TableLayoutPanel pentru 3 zone: [search] [titlu] [buton]
+            System.Windows.Forms.TableLayoutPanel tlpTop = new System.Windows.Forms.TableLayoutPanel();
+            tlpTop.Dock = System.Windows.Forms.DockStyle.Fill;
+            tlpTop.ColumnCount = 3;
+            tlpTop.RowCount = 1;
+            tlpTop.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 300)); // search
+            tlpTop.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100)); // titlu
+            tlpTop.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 150)); // buton
+            tlpTop.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100));
+            tlpTop.BackColor = System.Drawing.Color.ForestGreen;
+            tlpTop.Padding = new System.Windows.Forms.Padding(5, 8, 5, 8);
 
-            // txtCautare
-            this.txtCautare.Location = new System.Drawing.Point(250, 28);
+            // ── txtCautare (coloana 0) ─────────────────────────────────
+            this.txtCautare.Dock = System.Windows.Forms.DockStyle.Fill;
             this.txtCautare.Name = "txtCautare";
-            this.txtCautare.Size = new System.Drawing.Size(120, 20);
             this.txtCautare.TabIndex = 1;
-            this.txtCautare.Text = "🔍 Caută după nume...";
+            this.txtCautare.Text = "🔍Cauta dupa nume...";
+            this.txtCautare.ForeColor = System.Drawing.Color.Gray;
             this.txtCautare.TextChanged += new System.EventHandler(this.txtCautare_TextChanged);
+            this.txtCautare.Enter += (s, e) => {
+                if (this.txtCautare.Text == "🔍Cauta dupa nume...")
+                {
+                    this.txtCautare.Text = "";
+                    this.txtCautare.ForeColor = System.Drawing.Color.Black;
+                }
+            };
+            this.txtCautare.Leave += (s, e) => {
+                if (string.IsNullOrWhiteSpace(this.txtCautare.Text))
+                {
+                    this.txtCautare.Text = "🔍Cauta dupa nume...";
+                    this.txtCautare.ForeColor = System.Drawing.Color.Gray;
+                }
+            };
 
-            // btnAdauga
-            this.btnAdauga.Location = new System.Drawing.Point(461, 26);
+            // ── label1 titlu (coloana 1) ───────────────────────────────
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 16, System.Drawing.FontStyle.Bold);
+            this.label1.ForeColor = System.Drawing.Color.White;
+            this.label1.BackColor = System.Drawing.Color.ForestGreen;
+            this.label1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label1.Text = "Animale";
+            this.label1.TabIndex = 0;
+
+            // ── btnAdauga (coloana 2) ──────────────────────────────────
+            this.btnAdauga.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnAdauga.Name = "btnAdauga";
-            this.btnAdauga.Size = new System.Drawing.Size(75, 23);
+            this.btnAdauga.Text = "+ Adauga";
+            this.btnAdauga.BackColor = System.Drawing.Color.White;
+            this.btnAdauga.ForeColor = System.Drawing.Color.ForestGreen;
+            this.btnAdauga.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAdauga.Font = new System.Drawing.Font("Segoe UI", 9, System.Drawing.FontStyle.Bold);
             this.btnAdauga.TabIndex = 2;
-            this.btnAdauga.Text = "+ Adaugă";
-            this.btnAdauga.UseVisualStyleBackColor = true;
             this.btnAdauga.Click += new System.EventHandler(this.btnAdauga_Click);
 
-            // dgvAnimale
+            tlpTop.Controls.Add(this.txtCautare, 0, 0);
+            tlpTop.Controls.Add(this.label1, 1, 0);
+            tlpTop.Controls.Add(this.btnAdauga, 2, 0);
+
+            this.panel1.Controls.Add(tlpTop);
+
+            // ── dgvAnimale (mijloc, fill) ──────────────────────────────
             this.dgvAnimale.AllowUserToOrderColumns = true;
             this.dgvAnimale.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvAnimale.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dgvAnimale.Location = new System.Drawing.Point(0, 50);
             this.dgvAnimale.Name = "dgvAnimale";
-            this.dgvAnimale.Size = new System.Drawing.Size(800, 400);
             this.dgvAnimale.TabIndex = 1;
 
-            // panel2
-            this.panel2.Controls.Add(this.btnSterge);
+            // ── panel2 (jos) ───────────────────────────────────────────
             this.panel2.Controls.Add(this.btnEditeaza);
+            this.panel2.Controls.Add(this.btnSterge);
             this.panel2.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel2.Location = new System.Drawing.Point(0, 405);
+            this.panel2.Height = 45;
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(800, 45);
+            this.panel2.BackColor = System.Drawing.Color.WhiteSmoke;
             this.panel2.TabIndex = 2;
 
-            // btnEditeaza
-            this.btnEditeaza.Location = new System.Drawing.Point(295, 19);
+            // ── btnEditeaza (centru-stanga) ────────────────────────────
+            this.btnEditeaza.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.btnEditeaza.Size = new System.Drawing.Size(120, 30);
             this.btnEditeaza.Name = "btnEditeaza";
-            this.btnEditeaza.Size = new System.Drawing.Size(75, 23);
+            this.btnEditeaza.Text = "Editeaza";
+            this.btnEditeaza.BackColor = System.Drawing.Color.Orange;
+            this.btnEditeaza.ForeColor = System.Drawing.Color.White;
+            this.btnEditeaza.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnEditeaza.Font = new System.Drawing.Font("Segoe UI", 9);
             this.btnEditeaza.TabIndex = 0;
-            this.btnEditeaza.Text = "✏️ Editează";
-            this.btnEditeaza.UseVisualStyleBackColor = true;
             this.btnEditeaza.Click += new System.EventHandler(this.btnEditeaza_Click);
 
-            // btnSterge
-            this.btnSterge.Location = new System.Drawing.Point(461, 19);
+            // ── btnSterge (centru-dreapta) ─────────────────────────────
+            this.btnSterge.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.btnSterge.Size = new System.Drawing.Size(120, 30);
             this.btnSterge.Name = "btnSterge";
-            this.btnSterge.Size = new System.Drawing.Size(75, 23);
+            this.btnSterge.Text = "Sterge";
+            this.btnSterge.BackColor = System.Drawing.Color.FromArgb(220, 53, 69);
+            this.btnSterge.ForeColor = System.Drawing.Color.White;
+            this.btnSterge.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSterge.Font = new System.Drawing.Font("Segoe UI", 9);
             this.btnSterge.TabIndex = 1;
-            this.btnSterge.Text = "🗑️ Șterge";
-            this.btnSterge.UseVisualStyleBackColor = true;
             this.btnSterge.Click += new System.EventHandler(this.btnSterge_Click);
 
-            // AnimaleForm
+            // ── Pozitionare butoane panel2 la resize ───────────────────
+            this.panel2.Resize += (s, e) => {
+                int centerX = this.panel2.Width / 2;
+                this.btnEditeaza.Location = new System.Drawing.Point(centerX - 130, 8);
+                this.btnSterge.Location = new System.Drawing.Point(centerX + 10, 8);
+            };
+
+            // ── AnimaleForm ────────────────────────────────────────────
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Controls.Add(this.panel2);
+            this.ClientSize = new System.Drawing.Size(900, 500);
             this.Controls.Add(this.dgvAnimale);
+            this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "AnimaleForm";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Gestionare Animale";
+            this.Text = "Animale";
             this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvAnimale)).EndInit();
             this.panel2.ResumeLayout(false);
             this.ResumeLayout(false);
