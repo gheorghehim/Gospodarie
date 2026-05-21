@@ -97,6 +97,7 @@
   <ItemGroup>
     <Compile Include="Data\DatabaseConnection.cs" />
     <Compile Include="Data\UtilizatorService.cs" />
+    <Compile Include="Helpers\ThemeManager.cs" />
     <Compile Include="Forms\AdaugaAnimalForm.cs">
       <SubType>Form</SubType>
     </Compile>

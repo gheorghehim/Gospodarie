@@ -25,6 +25,7 @@ namespace Gospodarie
         {
             // ── Panel sus ──────────────────────────────────────────────
             Panel pnlTop = new Panel();
+            pnlTop.Name = "pnlTop";
             pnlTop.Dock = DockStyle.Top;
             pnlTop.Height = 50;
             pnlTop.BackColor = System.Drawing.Color.FromArgb(34, 139, 34);
@@ -39,12 +40,14 @@ namespace Gospodarie
 
             // ── Panel continut ─────────────────────────────────────────
             Panel pnlContent = new Panel();
+            pnlContent.Name = "pnlContent";
             pnlContent.Dock = DockStyle.Fill;
             pnlContent.BackColor = System.Drawing.Color.WhiteSmoke;
             pnlContent.AutoScroll = true;
 
             // ── Card Ferma ─────────────────────────────────────────────
             Panel cardFerma = new Panel();
+            cardFerma.Name = "cardFerma";
             cardFerma.Size = new System.Drawing.Size(450, 120);
             cardFerma.BackColor = System.Drawing.Color.White;
             cardFerma.BorderStyle = BorderStyle.FixedSingle;
@@ -82,6 +85,7 @@ namespace Gospodarie
 
             // ── Card Parola ────────────────────────────────────────────
             Panel cardParola = new Panel();
+            cardParola.Name = "cardParola";
             cardParola.Size = new System.Drawing.Size(450, 210);
             cardParola.BackColor = System.Drawing.Color.White;
             cardParola.BorderStyle = BorderStyle.FixedSingle;
@@ -121,6 +125,7 @@ namespace Gospodarie
 
             // ── Card Tema ──────────────────────────────────────────────
             Panel cardTema = new Panel();
+            cardTema.Name = "cardTema";
             cardTema.Size = new System.Drawing.Size(450, 90);
             cardTema.BackColor = System.Drawing.Color.White;
             cardTema.BorderStyle = BorderStyle.FixedSingle;
@@ -143,22 +148,7 @@ namespace Gospodarie
             cmbTema.Size = new System.Drawing.Size(150, 25);
             cmbTema.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbTema.Items.AddRange(new object[] { "light", "dark" });
-            cmbTema.SelectedIndex = 0;
-
-            try
-            {
-                using (MySqlConnection connTema = DatabaseConnection.GetConnection())
-                {
-                    connTema.Open();
-                    MySqlCommand cmdTema = new MySqlCommand(
-                        "SELECT tema FROM setari WHERE id_utilizator = @id", connTema);
-                    cmdTema.Parameters.AddWithValue("@id", userId);
-                    object temaVal = cmdTema.ExecuteScalar();
-                    if (temaVal != null && temaVal.ToString() == "dark")
-                        cmbTema.SelectedIndex = 1;
-                }
-            }
-            catch { }
+            cmbTema.SelectedIndex = ThemeManager.CurrentTheme == ThemeManager.DarkTheme ? 1 : 0;
 
             Button btnSalveazaTema = new Button();
             btnSalveazaTema.Text = "Salveaza";
@@ -171,16 +161,12 @@ namespace Gospodarie
             {
                 try
                 {
-                    using (MySqlConnection conn = DatabaseConnection.GetConnection())
-                    {
-                        conn.Open();
-                        MySqlCommand cmd = new MySqlCommand(
-                            "INSERT INTO setari (id_utilizator, tema) VALUES (@id, @tema) " +
-                            "ON DUPLICATE KEY UPDATE tema = @tema", conn);
-                        cmd.Parameters.AddWithValue("@id", userId);
-                        cmd.Parameters.AddWithValue("@tema", cmbTema.SelectedItem.ToString());
-                        cmd.ExecuteNonQuery();
-                    }
+                    ThemeManager.SaveThemeForUser(userId, cmbTema.SelectedItem.ToString());
+                    ThemeManager.ApplyTheme(this);
+
+                    if (this.ParentForm != null)
+                        ThemeManager.ApplyTheme(this.ParentForm);
+
                     MessageBox.Show("Tema salvata cu succes!", "Succes", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 catch (Exception ex)
@@ -197,6 +183,7 @@ namespace Gospodarie
             // ── Adauga carduri in content ──────────────────────────────
             pnlContent.Controls.Add(cardFerma);
             pnlContent.Controls.Add(cardParola);
+            pnlContent.Controls.Add(cardTema);
 
 
             // ── Centrare carduri la resize ─────────────────────────────
@@ -209,6 +196,7 @@ namespace Gospodarie
 
                 cardFerma.Location = new System.Drawing.Point(x, 20);
                 cardParola.Location = new System.Drawing.Point(x, 155);
+                cardTema.Location = new System.Drawing.Point(x, 380);
             };
 
             this.Controls.Add(pnlContent);
@@ -224,6 +212,8 @@ namespace Gospodarie
 
                 cardFerma.Location = new System.Drawing.Point(x, 20);
                 cardParola.Location = new System.Drawing.Point(x, 155);
+                cardTema.Location = new System.Drawing.Point(x, 380);
+                ThemeManager.ApplyTheme(this);
             };
         }
 

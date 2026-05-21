@@ -23,6 +23,7 @@ namespace Gospodarie
             this.numeComplet = numeComplet;
             this.rol = rol;
             this.numeFerma = numeFerma;
+            ThemeManager.LoadThemeForUser(userId);
 
             lblUser.Text = "👤  " + numeComplet + "  |  " + rol;
             lblUser.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -39,6 +40,7 @@ namespace Gospodarie
             IncarcaStatistici();
             IncarcaAnunturi();
             SetupSidebar();
+            ThemeManager.ApplyTheme(this);
         }
 
         private Panel CreeazaPanouAnunturi()
@@ -397,6 +399,7 @@ namespace Gospodarie
                 label6.Visible = true;
                 IncarcaStatistici();
                 IncarcaAnunturi();
+                ThemeManager.ApplyTheme(this);
             };
 
             btnAnimale.Location = new System.Drawing.Point(0, 55);
@@ -416,6 +419,8 @@ namespace Gospodarie
             form.Dock = DockStyle.Fill;
             pnlContent.Controls.Add(form);
             form.Show();
+            ThemeManager.ApplyTheme(form);
+            ThemeManager.ApplyTheme(this);
         }
 
         private void BtnLogout_Click(object sender, EventArgs e)
